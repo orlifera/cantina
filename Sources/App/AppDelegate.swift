@@ -9,7 +9,6 @@ import SwiftUI
         if customData == nil, let id = Bundle.main.bundleIdentifier, NSRunningApplication.runningApplications(withBundleIdentifier: id).contains(where: { $0 != .current }) { NSApp.terminate(nil); return }
         #if DEBUG
         let env = ProcessInfo.processInfo.environment
-        if let p = env["CANTINA_SNAPSHOT"], customData != nil { if env["CANTINA_EMPTY"] == nil { Snapshot.fill() }; Snapshot.take(to: p); return }
         if let root = env["CANTINA_TRIAL"], customData != nil { Trial.run(in: root); return }
         #endif
         let i = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength); i.button?.target = self; i.button?.action = #selector(toggle)
