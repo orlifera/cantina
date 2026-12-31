@@ -53,14 +53,12 @@
     thead { display: none; } tr { display: block; padding: 12px 16px; } tr + tr { border-top: 1px solid #e6d5b0; } td { display: block; padding: 0; border: 0 !important; white-space: normal !important; } td + td { margin-top: 2px; } td:nth-child(2)::before { content: "Only next to "; } td:nth-child(3)::before { content: "Made again with "; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
-.badges a { display: block; line-height: 0; }
 </style>
 </head>
 <body>
 <main>
 <section class="wrap two head">
-  <div><h1>Old projects leave things behind</h1><p>Cantina lists the build leftovers under the folders you add, like <code>node_modules</code> and <code>.next</code>, and moves the ones you tick to the Trash.</p><a class="get" href="#install">Get Cantina</a><p class="badges"><a href="https://github.com/orlifera/cantina/actions/workflows/tests.yml"><img src="badges/tests.svg" alt="Tests, latest result" height="24"></a><a href="https://github.com/orlifera/cantina#tests" title="The share of the app’s logic that the tests run. Windows and calls to macOS aren’t counted."><img src="badges/coverage.svg" alt="Test coverage of the app’s logic" height="24"></a><a href="https://github.com/orlifera/cantina/releases/latest"><img src="badges/version.svg" alt="Latest version" height="24"></a></p></div>
+  <div><h1>Old projects leave things behind</h1><p>Cantina lists the build leftovers under the folders you add, like <code>node_modules</code> and <code>.next</code>, and moves the ones you tick to the Trash.</p><a class="get" href="#install">Get Cantina</a></div>
   <div class="arch" role="group" aria-label="Try it: a cellar of build leftovers">
     <div class="rack"><ul id="rack"></ul></div>
     <div class="floor"><button type="button" id="go"></button><p id="said" role="status">The lit ones are old. Pick what goes.</p></div>
@@ -102,7 +100,7 @@
   </ol><p class="small">To check the download, run <code>shasum -a 256 ~/Downloads/Cantina.zip</code>. It should print <code>SHA_PLACEHOLDER</code></p></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="https://github.com/orlifera/cantina">Source on GitHub</a><a href="https://portineria-app.netlify.app/">Portineria, who’s on port 3000?</a><a href="https://cornice-app.netlify.app/">Cornice, a glass bar for your Mac</a></div></footer>
+<footer><div class="wrap"><a href="https://github.com/orlifera/cantina">Source on GitHub</a><a href="https://portineria-app.netlify.app/">Portineria, who’s on port 3000?</a><a href="https://cornice-app.netlify.app/">Cornice, a glass bar for your Mac</a><span>Made by Orlando Ferazzani</span><a href="https://github.com/orlifera">GitHub</a><a href="https://orlandoferazzani.dev/">Portfolio</a></div></footer>
 <script>
   // Invented projects: name, leftover, when the project was last touched, megabytes, and whether it is old.
   const bottles = [["lighthouse", ".build", "13 months ago", 2600, true], ["bakery-site", "node_modules", "3 months ago", 1400, true], ["tide-clock", "node_modules", "today", 820, false], ["photo-map", "build", "20 days ago", 470, true], ["field-notes", "Pods", "3 days ago", 120, false]];
