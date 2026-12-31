@@ -20,8 +20,8 @@
   img { display: block; max-width: 100%; height: auto; } a { color: inherit; text-underline-offset: 3px; }
   h1, h2 { font-family: Marcellus, "Hoefler Text", Georgia, serif; font-weight: 400; margin: 0; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
   h1 { font-size: clamp(46px, 6.6vw, 88px); } h2 { font-size: clamp(34px, 4.4vw, 56px); } h3 { margin: 0; font-size: 19px; }
-  p { margin: 0; max-width: 56ch; text-wrap: pretty; } code { font: .86em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; } .small { font-size: 15px; }
-  :focus-visible { outline: 3px solid #1b4fd6; outline-offset: 3px; }
+  p { margin: 0; max-width: 56ch; text-wrap: pretty; } code { font: .86em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; } .small { font-size: 16px; } .small code { font-size: .8em; }
+  :focus-visible { outline: 3px solid #1b4fd6; outline-offset: 3px; } .rack :focus-visible, .dark :focus-visible { outline-color: #f7c948; }
   .wrap { max-width: 1160px; margin-inline: auto; padding-inline: 24px; }
   .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px 72px; align-items: center; } .two > div > * + * { margin-top: 20px; }
   .head { padding-block: 80px 96px; } .head p { font-size: 20px; }
@@ -44,15 +44,17 @@
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: 38px; } .three p { margin-top: 6px; font-size: 17px; }
   .rules { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px 72px; align-items: start; } .rules > div > * + * { margin-top: 20px; }
   table { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgb(60 22 10 / .14); }
-  th, td { text-align: left; vertical-align: top; padding: 12px 16px; } th { font-size: 14px; background: #eedfbf; } tr + tr td { border-top: 1px solid #e6d5b0; } td:first-child { white-space: nowrap; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 16px; } th { background: #eedfbf; } tr + tr td { border-top: 1px solid #e6d5b0; } td:first-child { white-space: nowrap; }
   .card { background: var(--card); } ol { margin: 0; padding-left: 1.2em; } li + li { margin-top: 10px; }
-  footer { padding-block: 28px 40px; font-size: 16px; background: var(--card); border-top: 1px solid #e0cfa8; } footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer { padding-block: 28px 40px; font-size: 16px; background: var(--card); border-top: 1px solid #e0cfa8; } footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; } footer a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (max-width: 800px) {
     .two, .three, .rules { grid-template-columns: minmax(0, 1fr); } .head { padding-block: 48px 64px; } .sec { padding-block: 64px; }
     .arch { padding: 14px 14px 0; } .rack { padding: 120px 10px 16px; } .floor { margin-inline: -14px; padding-inline: 14px; }
+    .rack li button { grid-template-columns: 32px 1fr auto; gap: 10px; padding-inline: 4px; } .rack i { width: 32px; height: 32px; }
     thead { display: none; } tr { display: block; padding: 12px 16px; } tr + tr { border-top: 1px solid #e6d5b0; } td { display: block; padding: 0; border: 0 !important; white-space: normal !important; } td + td { margin-top: 2px; } td:nth-child(2)::before { content: "Only next to "; } td:nth-child(3)::before { content: "Made again with "; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 600px) { footer span:last-of-type { flex-basis: 100%; } }
 </style>
 </head>
 <body>
@@ -97,10 +99,10 @@
     <li>Unzip the download and drag <b>Cantina</b> into <b>Applications</b>.</li>
     <li>Open it. Your Mac will stop it, because Apple hasn’t checked this app. Click <b>Done</b>.</li>
     <li>Go to <b>System Settings, Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
-  </ol><p class="small">To check the download, run <code>shasum -a 256 ~/Downloads/Cantina.zip</code>. It should print <code>SHA_PLACEHOLDER</code></p></div>
+  </ol><p class="small">To check the download, run <code>shasum <span style="white-space:nowrap">-a</span> 256 ~/Downloads/Cantina.zip</code>. It should print <code>SHA_PLACEHOLDER</code></p></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="https://github.com/orlifera/cantina">Source on GitHub</a><a href="https://portineria-app.netlify.app/">Portineria, who’s on port 3000?</a><a href="https://cornice-app.netlify.app/">Cornice, a glass bar for your Mac</a><span>Made by Orlando Ferazzani</span><a href="https://github.com/orlifera">GitHub</a><a href="https://orlandoferazzani.dev/">Portfolio</a></div></footer>
+<footer><div class="wrap"><a href="https://github.com/orlifera/cantina">Source on GitHub</a><a href="https://portineria-app.netlify.app/">Portineria, who’s on port 3000?</a><a href="https://cornice-app.netlify.app/">Cornice, a glass bar for your Mac</a><a href="https://citofono-app.netlify.app/">Citofono, a notch for Claude Code</a><span>Made by Orlando Ferazzani</span><a href="https://github.com/orlifera">GitHub</a><a href="https://orlandoferazzani.dev/">Portfolio</a></div></footer>
 <script>
   // Invented projects: name, leftover, when the project was last touched, megabytes, and whether it is old.
   const bottles = [["lighthouse", ".build", "13 months ago", 2600, true], ["bakery-site", "node_modules", "3 months ago", 1400, true], ["tide-clock", "node_modules", "today", 820, false], ["photo-map", "build", "20 days ago", 470, true], ["field-notes", "Pods", "3 days ago", 120, false]];
