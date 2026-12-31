@@ -4,6 +4,8 @@
 
 # Cantina
 
+[![Tests](https://raw.githubusercontent.com/orlifera/cantina/badges/tests.svg)](https://github.com/orlifera/cantina/actions/workflows/tests.yml) [![Core coverage](https://raw.githubusercontent.com/orlifera/cantina/badges/coverage.svg)](#tests) [![Version](https://raw.githubusercontent.com/orlifera/cantina/badges/version.svg)](https://github.com/orlifera/cantina/releases/latest)
+
 **See what your old projects left behind, and move it to the Trash.**
 
 Native Swift, for macOS 26 and later on Apple silicon. Download it from [cantina-mac.netlify.app](https://cantina-mac.netlify.app/).
