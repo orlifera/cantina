@@ -8,7 +8,9 @@
 
 **See what your old projects left behind, and move it to the Trash.**
 
-Native Swift, for macOS 26 and later on Apple silicon.
+Native Swift, for macOS 26 and later on Apple silicon. Download it from [cantina-mac.netlify.app](https://cantina-mac.netlify.app/).
+
+<img src="docs/images/panel.webp" width="420" alt="The panel: six leftovers with project, kind, age and size, the old ones ticked, and a button that says Move 4.8 GB to Trash">
 
 </div>
 
@@ -65,7 +67,7 @@ A debug build can try the whole thing, Trash included, on an invented tree that 
 
     CANTINA_DATA=/private/tmp/cantina-data CANTINA_TRIAL=/private/tmp/cantina-trial build/Build/Products/Debug/Cantina.app/Contents/MacOS/Cantina
 
-Push a tag like `v1.0.0` and GitHub builds a release. A build from `install.sh` contains the name on your certificate, so don't share it.
+Push a tag like `v1.0.0` and GitHub builds a release. `scripts/deploy-site.sh` then publishes `site/` with it. A build from `install.sh` contains the name on your certificate, so don't share it.
 
 ## Tests
 

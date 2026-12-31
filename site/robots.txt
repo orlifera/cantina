@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cantina-mac.netlify.app/sitemap.xml

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantina: Clear node_modules and Build Leftovers From Your Mac</title>
+<meta name="description" content="Cantina is a free Mac app that lists the build leftovers of your old projects, like node_modules and .next, and moves the ones you tick to the Trash.">
+<link rel="canonical" href="https://cantina-mac.netlify.app/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cantina-mac.netlify.app/">
+<meta property="og:title" content="Cantina: old projects leave things behind">
+<meta property="og:description" content="A free Mac app that lists the build leftovers of your old projects and moves the ones you tick to the Trash.">
+<meta property="og:image" content="https://cantina-mac.netlify.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+  @font-face { font-family: Marcellus; src: url(marcellus.woff2) format("woff2"); font-display: swap; }
+  :root { --stone: #ead8b4; --wine: #6f1d2c; --dark: #230910; --card: #f8efd9; --ink: #2a0c13; --glass: #5d8a4e; --lit: #f7c948; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--stone); color: var(--ink); font: 18px/1.6 -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; } a { color: inherit; text-underline-offset: 3px; }
+  h1, h2 { font-family: Marcellus, "Hoefler Text", Georgia, serif; font-weight: 400; margin: 0; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+  h1 { font-size: clamp(46px, 6.6vw, 88px); } h2 { font-size: clamp(34px, 4.4vw, 56px); } h3 { margin: 0; font-size: 19px; }
+  p { margin: 0; max-width: 56ch; text-wrap: pretty; } code { font: .86em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; } .small { font-size: 15px; }
+  :focus-visible { outline: 3px solid #1b4fd6; outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin-inline: auto; padding-inline: 24px; }
+  .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px 72px; align-items: center; } .two > div > * + * { margin-top: 20px; }
+  .head { padding-block: 80px 96px; } .head p { font-size: 20px; }
+  .get { display: inline-block; background: var(--wine); color: #fff; padding: 12px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  /* The way down: a stone arch, and the bottles in the dark behind it. The lit ones are going out. */
+  .arch { background: #f4e7cb; border-radius: 240px 240px 22px 22px; padding: 22px 22px 0; box-shadow: 0 30px 60px rgb(60 22 10 / .35), inset 0 1px 0 #fff; max-width: 480px; justify-self: center; width: 100%; }
+  .rack { background: linear-gradient(#2e0c15, var(--dark)); border-radius: 218px 218px 0 0; padding: 96px 20px 22px; color: #f6e6cc; }
+  .rack ul { list-style: none; margin: 0; padding: 0; } .rack li + li { margin-top: 4px; }
+  .rack li button { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; width: 100%; min-height: 56px; padding: 6px 10px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .2s, opacity .25s; }
+  .rack li button:hover:not(:disabled) { background: rgb(255 255 255 / .07); }
+  .rack i { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(#2f5230 0 38%, var(--glass) 40%); transition: background .25s, box-shadow .25s; }
+  .rack [aria-pressed=true] i { background: radial-gradient(#fff3c4 0 38%, var(--lit) 40%); box-shadow: 0 0 18px rgb(247 201 72 / .5); }
+  .rack span { line-height: 1.3; } .rack strong { display: block; overflow-wrap: anywhere; } .rack small { font-size: 14px; color: #d9bfa6; } .rack b { font: 500 16px ui-monospace, Menlo, monospace; white-space: nowrap; }
+  .rack .out button { opacity: .55; cursor: default; } .rack .out i { background: none; box-shadow: inset 0 0 0 2px #6b3a44; }
+  .floor { background: #d9c39a; margin-inline: -22px; margin-top: 0; padding: 16px 22px 18px; border-radius: 0 0 22px 22px; }
+  .floor button { width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: var(--wine); color: #fff; font: 600 17px/1.2 -apple-system, system-ui, sans-serif; cursor: pointer; transition: opacity .2s; } .floor button:disabled { opacity: .5; cursor: default; }
+  .floor p { margin-top: 10px; font-size: 16px; min-height: 52px; }
+  .dark { background: var(--dark); color: #f6e6cc; } .sec { padding-block: 92px; } .dark .soft { color: #d9bfa6; }
+  .dark img { width: 420px; justify-self: center; filter: drop-shadow(0 24px 40px rgb(0 0 0 / .55)); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: 38px; } .three p { margin-top: 6px; font-size: 17px; }
+  .rules { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px 72px; align-items: start; } .rules > div > * + * { margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgb(60 22 10 / .14); }
+  th, td { text-align: left; vertical-align: top; padding: 12px 16px; } th { font-size: 14px; background: #eedfbf; } tr + tr td { border-top: 1px solid #e6d5b0; } td:first-child { white-space: nowrap; }
+  .card { background: var(--card); } ol { margin: 0; padding-left: 1.2em; } li + li { margin-top: 10px; }
+  footer { padding-block: 28px 40px; font-size: 16px; background: var(--card); border-top: 1px solid #e0cfa8; } footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  @media (max-width: 800px) {
+    .two, .three, .rules { grid-template-columns: minmax(0, 1fr); } .head { padding-block: 48px 64px; } .sec { padding-block: 64px; }
+    .arch { padding: 14px 14px 0; } .rack { padding: 120px 10px 16px; } .floor { margin-inline: -14px; padding-inline: 14px; }
+    thead { display: none; } tr { display: block; padding: 12px 16px; } tr + tr { border-top: 1px solid #e6d5b0; } td { display: block; padding: 0; border: 0 !important; white-space: normal !important; } td + td { margin-top: 2px; } td:nth-child(2)::before { content: "Only next to "; } td:nth-child(3)::before { content: "Made again with "; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.badges a { display: block; line-height: 0; }
+</style>
+</head>
+<body>
+<main>
+<section class="wrap two head">
+  <div><h1>Old projects leave things behind</h1><p>Cantina lists the build leftovers under the folders you add, like <code>node_modules</code> and <code>.next</code>, and moves the ones you tick to the Trash.</p><a class="get" href="#install">Get Cantina</a><p class="badges"><a href="https://github.com/orlifera/cantina/actions/workflows/tests.yml"><img src="badges/tests.svg" alt="Tests, latest result" height="24"></a><a href="https://github.com/orlifera/cantina#tests" title="The share of the app’s logic that the tests run. Windows and calls to macOS aren’t counted."><img src="badges/coverage.svg" alt="Test coverage of the app’s logic" height="24"></a><a href="https://github.com/orlifera/cantina/releases/latest"><img src="badges/version.svg" alt="Latest version" height="24"></a></p></div>
+  <div class="arch" role="group" aria-label="Try it: a cellar of build leftovers">
+    <div class="rack"><ul id="rack"></ul></div>
+    <div class="floor"><button type="button" id="go"></button><p id="said" role="status">The lit ones are old. Pick what goes.</p></div>
+  </div>
+</section>
+
+<section class="dark sec"><div class="wrap two">
+  <div><h2>The old ones are ticked for you</h2><p>Cantina lives in your menu bar. Open it to see each leftover with its project, its size and when the project was last touched. The biggest come first, with the total at the top.</p><p class="soft">A project nobody touched for 14 days starts ticked. The ones you work on don’t. You can change the number, and click a name to see the project in the Finder.</p></div>
+  <img src="panel.webp" alt="Cantina’s panel: six leftovers with project, kind, age and size, the old ones ticked, and a button that says Move 4.8 GB to Trash" width="840" height="1220" loading="lazy">
+</div></section>
+
+<section class="wrap sec"><h2>It only goes where you send it</h2><div class="three">
+  <section><h3>Only your folders</h3><p>It starts with none. It looks under the ones you add and nowhere else. Xcode’s DerivedData is one more tick, off at first.</p></section>
+  <section><h3>One button, and it’s the Trash</h3><p>Nothing is ever deleted. Until you empty the Trash, you can take it back out.</p></section>
+  <section><h3>Checked again before it moves</h3><p>Each ticked row must still be a real folder, still match the rules and still sit inside a folder you added. One that changed is left alone, and the panel says so.</p></section>
+</div></section>
+
+<section class="wrap" style="padding-bottom:92px"><div class="rules">
+  <div><h2>What counts as a leftover</h2><p>A folder with one of these names, and next to it the file that proves it can be made again. Nothing else is ever listed.</p><p>So a folder of yours that just happens to be called <code>build</code> is never touched.</p></div>
+  <table>
+    <thead><tr><th scope="col">Folder</th><th scope="col">Only next to</th><th scope="col">Made again with</th></tr></thead>
+    <tbody>
+      <tr><td><code>node_modules</code></td><td><code>package.json</code></td><td><code>npm install</code></td></tr>
+      <tr><td><code>.next</code></td><td><code>package.json</code></td><td><code>next build</code></td></tr>
+      <tr><td><code>.turbo</code></td><td><code>package.json</code></td><td>the next <code>turbo</code> run</td></tr>
+      <tr><td><code>.build</code></td><td><code>Package.swift</code></td><td><code>swift build</code></td></tr>
+      <tr><td><code>build</code></td><td>an Xcode project, and only with Xcode’s own files inside it</td><td>building in Xcode</td></tr>
+      <tr><td><code>Pods</code></td><td><code>Podfile</code></td><td><code>pod install</code></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="card sec" id="install"><div class="wrap two" style="align-items:start">
+  <div><h2>Clear the cellar</h2><p>You need macOS 26 or later and a Mac with Apple silicon. It’s free. No network, no account: Cantina reads the names, sizes and dates of the folders you add, and none of it is saved or sent.</p><a class="get" href="Cantina.zip" download>Download for Mac</a><p class="small">Cantina VERSION, SIZE_MB MB</p></div>
+  <div><ol>
+    <li>Unzip the download and drag <b>Cantina</b> into <b>Applications</b>.</li>
+    <li>Open it. Your Mac will stop it, because Apple hasn’t checked this app. Click <b>Done</b>.</li>
+    <li>Go to <b>System Settings, Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+  </ol><p class="small">To check the download, run <code>shasum -a 256 ~/Downloads/Cantina.zip</code>. It should print <code>SHA_PLACEHOLDER</code></p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/orlifera/cantina">Source on GitHub</a><a href="https://portineria-app.netlify.app/">Portineria, who’s on port 3000?</a><a href="https://cornice-app.netlify.app/">Cornice, a glass bar for your Mac</a></div></footer>
+<script>
+  // Invented projects: name, leftover, when the project was last touched, megabytes, and whether it is old.
+  const bottles = [["lighthouse", ".build", "13 months ago", 2600, true], ["bakery-site", "node_modules", "3 months ago", 1400, true], ["tide-clock", "node_modules", "today", 820, false], ["photo-map", "build", "20 days ago", 470, true], ["field-notes", "Pods", "3 days ago", 120, false]];
+  const rack = document.getElementById("rack"), go = document.getElementById("go"), said = document.getElementById("said");
+  const size = mb => mb >= 1000 ? (mb / 1000).toFixed(1) + " GB" : mb + " MB";
+  const rows = bottles.map(([name, kind, age, mb, old]) => {
+    const li = document.createElement("li"), b = document.createElement("button"), i = document.createElement("i"), span = document.createElement("span"), strong = document.createElement("strong"), small = document.createElement("small"), n = document.createElement("b");
+    b.type = "button"; span.append(strong, small); b.append(i, span, n); li.append(b); rack.append(li);
+    const row = { name, mb, old, on: old, out: false, draw() {
+      li.classList.toggle("out", row.out); b.disabled = row.out; b.setAttribute("aria-pressed", row.on && !row.out);
+      strong.textContent = name; small.textContent = row.out ? "In the Trash" : `${kind}, touched ${age}`; n.textContent = row.out ? "" : size(mb);
+    } };
+    b.addEventListener("click", () => { row.on = !row.on; said.textContent = row.on ? `${name} goes.` : `${name} stays.`; draw(); });
+    return row;
+  });
+  let moved = false;
+  function draw() {
+    rows.forEach(r => r.draw());
+    const sum = rows.filter(r => r.on).reduce((a, r) => a + r.mb, 0);
+    go.textContent = moved ? "Start over" : sum ? `Move ${size(sum)} to the Trash` : "Move to the Trash"; go.disabled = !moved && !sum;
+  }
+  go.addEventListener("click", () => {
+    if (moved) { moved = false; rows.forEach(r => { r.out = false; r.on = r.old; }); said.textContent = "The lit ones are old. Pick what goes."; }
+    else { const sum = rows.filter(r => r.on).reduce((a, r) => a + r.mb, 0); rows.forEach(r => { r.out = r.on; }); moved = true; said.textContent = `${size(sum)} is in the Trash. Until you empty it, you can take it back out.`; }
+    draw();
+  });
+  draw();
+</script>
+</body>
+</html>
