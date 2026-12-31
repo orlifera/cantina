@@ -4,6 +4,8 @@
 
 # Cantina
 
+[![Tests](https://raw.githubusercontent.com/orlifera/cantina/badges/tests.svg)](https://github.com/orlifera/cantina/actions/workflows/tests.yml) [![Core coverage](https://raw.githubusercontent.com/orlifera/cantina/badges/coverage.svg)](#tests) [![Version](https://raw.githubusercontent.com/orlifera/cantina/badges/version.svg)](https://github.com/orlifera/cantina/releases/latest)
+
 **See what your old projects left behind, and move it to the Trash.**
 
 Native Swift, for macOS 26 and later on Apple silicon.
@@ -63,4 +65,8 @@ A debug build can try the whole thing, Trash included, on an invented tree that 
 
     CANTINA_DATA=/private/tmp/cantina-data CANTINA_TRIAL=/private/tmp/cantina-trial build/Build/Products/Debug/Cantina.app/Contents/MacOS/Cantina
 
-A build from `install.sh` contains the name on your certificate, so don't share it.
+Push a tag like `v1.0.0` and GitHub builds a release. A build from `install.sh` contains the name on your certificate, so don't share it.
+
+## Tests
+
+GitHub runs the tests on every push. Core coverage is the share of lines in `Sources/Core`, the app's logic, that they run. Windows and calls to macOS are left out of that number. The run fails if it drops below 100%.

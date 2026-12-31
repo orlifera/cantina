@@ -105,7 +105,7 @@ final class CoreTests: XCTestCase {
         let old = Date(timeIntervalSince1970: 1_700_000_000), older = old.addingTimeInterval(-5000)
         func set(_ p: String, _ d: Date) throws { try fm.setAttributes([.modificationDate: d], ofItemAtPath: root + "/" + p) }
         try set("web/package.json", old); try set("web/src", older)
-        let l = try XCTUnwrap(Cellar.scan([root], derived: nil, disk).first); XCTAssertEqual(l.touched, old, "not the leftover's own date, nor the Finder's file"); XCTAssertEqual(l.name, "web"); XCTAssertEqual(l.folder, root + "/web")
+        let l = try XCTUnwrap(Cellar.scan([root], derived: nil, disk).first); XCTAssertEqual(l.touched, old, "not the leftover's own date, nor the Finder's file"); XCTAssertEqual(l.name, "web"); XCTAssertEqual(l.folder, root + "/web"); XCTAssertEqual(l.id, l.path)
         XCTAssertNil(Cellar.touched(root + "/bare", except: "x", disk)); XCTAssertNil(Cellar.touched(root + "/gone", except: nil, disk))
     }
     func testOnlyOldProjectsStartTicked() {
